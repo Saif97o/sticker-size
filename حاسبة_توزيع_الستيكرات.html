@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>حاسبة توزيع الستيكرات</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;500;600;700&display=swap');
+:root{--ink:#17212b;--muted:#687481;--bg:#f3f5f7;--card:#fff;--line:#dfe4e8;--cyan:#00a9c7;--magenta:#d81b60;--yellow:#e5ad00;--black:#252525}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Naskh Arabic",Tahoma,Arial,sans-serif}
+.wrap{max-width:1100px;margin:auto;padding:28px 18px 40px}.hero{background:linear-gradient(135deg,#17212b,#304454);color:#fff;border-radius:24px;padding:28px;margin-bottom:18px;box-shadow:0 12px 30px #17212b22}
+h1{margin:0 0 6px;font-size:30px}.hero p{margin:0;color:#dbe4ea}.grid{display:grid;grid-template-columns:380px 1fr;gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:0 8px 22px #17212b0d}h2{font-size:20px;margin:0 0 16px}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}.field{display:flex;flex-direction:column;gap:6px}.field.full{grid-column:1/-1}label{font-weight:700;font-size:14px}
+input{width:100%;padding:12px 13px;border:1px solid #cfd7dd;border-radius:11px;font:inherit;font-size:18px;direction:ltr;text-align:center;outline:none}input:focus{border-color:var(--cyan);box-shadow:0 0 0 3px #00a9c71c}
+.actions{display:flex;gap:10px;margin-top:15px}button{border:0;border-radius:11px;padding:12px 16px;font:inherit;font-weight:700;cursor:pointer}.primary{background:var(--ink);color:#fff}.secondary{background:#edf1f3;color:var(--ink)}
+.results{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.stat{border:1px solid var(--line);border-radius:14px;padding:15px;background:#fafbfc}.stat small{display:block;color:var(--muted);margin-bottom:3px}.stat strong{font-size:27px;direction:ltr;display:block;text-align:center}.cyan{border-top:4px solid var(--cyan)}.pink{border-top:4px solid var(--magenta)}.gold{border-top:4px solid var(--yellow)}.dark{border-top:4px solid var(--black)}
+.note{margin-top:14px;padding:13px 15px;border-radius:12px;background:#f6f8f9;color:#4f5c66;line-height:1.7}
+.preview{margin-top:18px}.paperbox{display:flex;justify-content:center;align-items:center;min-height:390px;background:#eef1f3;border-radius:16px;padding:20px;overflow:auto}.paper{position:relative;background:#fff;border:1px solid #cfd5d9;box-shadow:0 7px 18px #0002}.sticker{position:absolute;border:1px dashed #00a9c7;background:#00a9c714}
+.formula{direction:ltr;text-align:center;font-family:Arial,sans-serif;color:#59656e;margin-top:12px;font-size:13px}
+@media(max-width:800px){.grid{grid-template-columns:1fr}.fields{grid-template-columns:1fr}.field.full{grid-column:auto}.results{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<section class="hero">
+<h1>حاسبة توزيع الستيكرات</h1>
+<p>حساب تلقائي لعدد الستيكرات، الهوامش المتبقية، والمساحة المستعملة على ورقة الطباعة.</p>
+</section>
+
+<div class="grid">
+<div class="card">
+<h2>بيانات المقاس</h2>
+<div class="fields">
+<div class="field"><label>عرض الورقة (mm)</label><input id="pw" type="number" min="0.1" step="0.01" value="185"></div>
+<div class="field"><label>ارتفاع الورقة (mm)</label><input id="ph" type="number" min="0.1" step="0.01" value="220"></div>
+<div class="field"><label>عرض الستيكر (mm)</label><input id="sw" type="number" min="0.1" step="0.01" value="30"></div>
+<div class="field"><label>ارتفاع الستيكر (mm)</label><input id="sh" type="number" min="0.1" step="0.01" value="30"></div>
+<div class="field full"><label>الفراغ بين الستيكرات (mm)</label><input id="gap" type="number" min="0" step="0.01" value="15"></div>
+</div>
+<div class="actions"><button class="primary" onclick="calc()">احسب الآن</button><button class="secondary" onclick="resetCalc()">إعادة ضبط</button></div>
+<div class="note">يتم احتساب الفراغ <b>بين الستيكرات فقط</b>. أما المساحة المتبقية عند الحواف فتُعرض بشكل منفصل.</div>
+</div>
+
+<div class="card">
+<h2>النتيجة</h2>
+<div class="results">
+<div class="stat cyan"><small>عدد الستيكرات أفقياً</small><strong id="cols">0</strong></div>
+<div class="stat pink"><small>عدد الستيكرات عمودياً</small><strong id="rows">0</strong></div>
+<div class="stat gold"><small>إجمالي الستيكرات</small><strong id="total">0</strong></div>
+<div class="stat dark"><small>المساحة المتبقية أفقياً</small><strong id="remW">0 mm</strong></div>
+<div class="stat dark"><small>المساحة المتبقية عمودياً</small><strong id="remH">0 mm</strong></div>
+<div class="stat cyan"><small>هامش كل جهة عند التوسيط</small><strong id="margin">0 mm</strong></div>
+</div>
+<div class="formula" id="formula"></div>
+</div>
+</div>
+
+<div class="card preview">
+<h2>المعاينة التوضيحية</h2>
+<div class="paperbox"><div class="paper" id="paper"></div></div>
+</div>
+</div>
+
+<script>
+const ids=['pw','ph','sw','sh','gap'];
+ids.forEach(id=>document.getElementById(id).addEventListener('input',calc));
+
+function fmt(n){return Number.isInteger(n)?n:n.toFixed(2).replace(/\.?0+$/,'')}
+function calc(){
+ const pw=+pwEl().value, ph=+phEl().value, sw=+swEl().value, sh=+shEl().value, g=+gapEl().value;
+ if([pw,ph,sw,sh,g].some(v=>!isFinite(v)||v<=0 && v!==0)||sw>pw||sh>ph){return clearOut();}
+ const cols=Math.max(0,Math.floor((pw+g)/(sw+g)));
+ const rows=Math.max(0,Math.floor((ph+g)/(sh+g)));
+ const usedW=cols?cols*sw+(cols-1)*g:0;
+ const usedH=rows?rows*sh+(rows-1)*g:0;
+ const remW=pw-usedW, remH=ph-usedH;
+ document.getElementById('cols').textContent=cols;
+ document.getElementById('rows').textContent=rows;
+ document.getElementById('total').textContent=cols*rows;
+ document.getElementById('remW').textContent=fmt(remW)+' mm';
+ document.getElementById('remH').textContent=fmt(remH)+' mm';
+ document.getElementById('margin').textContent=fmt(remW/2)+' × '+fmt(remH/2)+' mm';
+ document.getElementById('formula').textContent=`${cols} × ${rows} = ${cols*rows} sticker(s)  •  ${fmt(usedW)} × ${fmt(usedH)} mm مستخدمة`;
+ draw(pw,ph,sw,sh,g,cols,rows);
+}
+function pwEl(){return document.getElementById('pw')} function phEl(){return document.getElementById('ph')}
+function swEl(){return document.getElementById('sw')} function shEl(){return document.getElementById('sh')}
+function gapEl(){return document.getElementById('gap')}
+function clearOut(){['cols','rows','total'].forEach(id=>document.getElementById(id).textContent='0');['remW','remH'].forEach(id=>document.getElementById(id).textContent='0 mm');document.getElementById('margin').textContent='0 mm';document.getElementById('paper').innerHTML=''}
+function draw(pw,ph,sw,sh,g,c,r){
+ const p=document.getElementById('paper'), maxW=620,maxH=500, scale=Math.min(maxW/pw,maxH/ph);
+ p.style.width=(pw*scale)+'px';p.style.height=(ph*scale)+'px';p.innerHTML='';
+ const usedW=c?c*sw+(c-1)*g:0,usedH=r?r*sh+(r-1)*g:0,ox=(pw-usedW)/2,oy=(ph-usedH)/2;
+ for(let y=0;y<r;y++)for(let x=0;x<c;x++){
+  const s=document.createElement('div');s.className='sticker';
+  s.style.left=((ox+x*(sw+g))*scale)+'px';s.style.top=((oy+y*(sh+g))*scale)+'px';
+  s.style.width=(sw*scale)+'px';s.style.height=(sh*scale)+'px';p.appendChild(s);
+ }
+}
+function resetCalc(){pwEl().value=185;phEl().value=220;swEl().value=30;shEl().value=30;gapEl().value=15;calc()}
+calc();
+</script>
+</body>
+</html>
