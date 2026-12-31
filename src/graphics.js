@@ -12,13 +12,9 @@ const motif =
   '<g transform="rotate(-14 50 50)" fill="white">' +
   flower +
   '<circle cx="50" cy="50" r="21"/><g fill="#6543de"><ellipse cx="44" cy="45" rx="2.7" ry="4.8"/><ellipse cx="56" cy="45" rx="2.7" ry="4.8"/></g><path d="M39 54 Q49 69 61 54" fill="none" stroke="#6543de" stroke-width="3.4" stroke-linecap="round"/></g>'
-/** @param {Job} job @param {Result} r @param {boolean} art */
-export function preview({ sw, sh, pw, ph, gap }, r, art) {
-  const [w, h, g] = [sw / mm, sh / mm, gap / mm]
-  const side = Math.min(w, h),
-    x = r.x / mm,
-    y = r.y / mm
-  const sparse = Math.max(r.cols, r.rows) <= 260
+/** @param {number} w @param {number} h @param {boolean} art @param {boolean} rotated */
+function makeTile(w, h, art, rotated) {
+  const side = Math.min(w, h)
   const tile =
     '<rect width="' +
     w +
@@ -55,55 +51,99 @@ export function preview({ sw, sh, pw, ph, gap }, r, art) {
         motif +
         '</g>'
       : '')
-  if (r.total <= 250) {
-    const grid = Array.from(
-      { length: r.total },
-      (_, i) =>
-        '<use href="#tile" x="' +
-        (x + (i % r.cols) * (w + g)) +
-        '" y="' +
-        (y + Math.floor(i / r.cols) * (h + g)) +
-        '"/>',
-    ).join('')
-    return (
-      '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' +
-      pw / mm +
-      ' ' +
-      ph / mm +
-      '"><defs><g id="tile">' +
-      tile +
-      '</g></defs>' +
-      grid +
-      '</svg>'
-    )
-  }
-  const region = 'width="' + r.usedW / mm + '" height="' + r.usedH / mm + '"'
+
+  return rotated
+    ? tile
+        .replace('rotate(-14 50 50)', 'rotate(76 50 50)')
+        .replace('#7653ef', '#147d79')
+        .replace('#4c2bba', '#085755')
+        .replace('#e8e2ff', '#c7f3ed')
+        .replace('#6741d9', '#147d79')
+        .replaceAll('#6543de', '#147d79')
+    : tile
+}
+/** @param {Result} r */
+export const denseSheet = (r) => r.blocks.some((b) => Math.max(b.cols, b.rows) > 260)
+/** @param {Result} r @param {import('./packing.js').Block} block */
+function* points(r, block) {
+  for (let row = 0; row < block.rows; row++)
+    for (let col = 0; col < block.cols; col++) {
+      yield {
+        x: display(r.x + block.x + col * block.w, 'mm'),
+        y: display(r.y + block.y + row * block.h, 'mm'),
+      }
+    }
+}
+/** @param {Job} job @param {Result} r @param {boolean} art */
+export function preview({ pw, ph, sw }, r, art) {
+  const dense = denseSheet(r)
+  const content = r.blocks
+    .map((b, i) => {
+      const w = (b.w - r.spacing) / mm,
+        h = (b.h - r.spacing) / mm
+      const x = (r.x + b.x) / mm,
+        y = (r.y + b.y) / mm
+      const turned = b.w - r.spacing !== sw
+      const region =
+        'width="' +
+        (b.cols * b.w - r.spacing) / mm +
+        '" height="' +
+        (b.rows * b.h - r.spacing) / mm +
+        '"'
+      if (dense)
+        return (
+          '<rect x="' +
+          x +
+          '" y="' +
+          y +
+          '" ' +
+          region +
+          ' fill="' +
+          (turned ? '#80ccc5' : '#c5b7ff') +
+          '"/>'
+        )
+      const tile = makeTile(w, h, art, turned)
+      const id = 'tile' + i
+      if (r.total <= 250) {
+        const grid = Array.from(
+          points(r, b),
+          (p) => '<use href="#' + id + '" x="' + p.x + '" y="' + p.y + '"/>',
+        ).join('')
+        return '<defs><g id="' + id + '">' + tile + '</g></defs>' + grid
+      }
+      return (
+        '<g transform="translate(' +
+        x +
+        ' ' +
+        y +
+        ')"><defs><pattern id="' +
+        id +
+        '" patternUnits="userSpaceOnUse" width="' +
+        b.w / mm +
+        '" height="' +
+        b.h / mm +
+        '">' +
+        tile +
+        '</pattern></defs><rect ' +
+        region +
+        ' fill="url(#' +
+        id +
+        ')"/></g>'
+      )
+    })
+    .join('')
   return (
     '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' +
     pw / mm +
     ' ' +
     ph / mm +
-    '" width="100%" height="100%"><g transform="translate(' +
-    x +
-    ' ' +
-    y +
-    ')">' +
-    (sparse
-      ? '<defs><pattern id="tiles" patternUnits="userSpaceOnUse" width="' +
-        (w + g) +
-        '" height="' +
-        (h + g) +
-        '">' +
-        tile +
-        '</pattern></defs><rect ' +
-        region +
-        ' fill="url(#tiles)"/>'
-      : '<rect ' + region + ' fill="#c5b7ff"/>') +
-    '</g></svg>'
+    '">' +
+    content +
+    '</svg>'
   )
 }
 /** @param {Job} job @param {Result} r */
-export function cutFile({ pw, ph, sw, sh, gap }, r) {
+export function cutFile({ pw, ph }, r) {
   if (r.total > exportLimit) throw new RangeError('Cut count')
   const w = display(pw, 'mm'),
     h = display(ph, 'mm')
@@ -117,18 +157,13 @@ export function cutFile({ pw, ph, sw, sh, gap }, r) {
     ' ' +
     h +
     '"><g stroke="#111" stroke-width="0.1" fill="none">'
-  for (let row = 0; row < r.rows; row++)
-    for (let col = 0; col < r.cols; col++) {
-      svg +=
-        '<rect x="' +
-        display(r.x + col * (sw + gap), 'mm') +
-        '" y="' +
-        display(r.y + row * (sh + gap), 'mm') +
-        '" width="' +
-        display(sw, 'mm') +
-        '" height="' +
-        display(sh, 'mm') +
-        '"/>'
+
+  for (const b of r.blocks) {
+    const w = display(b.w - r.spacing, 'mm'),
+      h = display(b.h - r.spacing, 'mm')
+    for (const point of points(r, b)) {
+      svg += '<rect x="' + point.x + '" y="' + point.y + '" width="' + w + '" height="' + h + '"/>'
     }
+  }
   return svg + '</g></svg>'
 }

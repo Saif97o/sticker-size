@@ -1,5 +1,34 @@
 // Each entry keeps the two labels together, including accessible names.
 export const words = {
+  mode: ['طريقة التوزيع', 'Layout mode'],
+  manual: ['يدوي', 'Manual'],
+  auto: ['تلقائي', 'Auto'],
+  full: ['استغلال 100٪', '100% fit'],
+  autoHint: [
+    'يقارن الاتجاهين ويمزج بينهما عند الحاجة مع حفظ الفاصل.',
+    'Tries both orientations and mixed layouts with your gap.',
+  ],
+  manualHint: [
+    'يعتمد اتجاه الملصق كما أدخلته مع الفاصل المحدد.',
+    'Uses the entered orientation and gap.',
+  ],
+  fullHint: [
+    'بلا فواصل، مع تثبيت المقاس. تصل التغطية إلى 100٪ إذا تطابقت الأبعاد.',
+    'No gaps or resizing. Full coverage depends on the dimensions.',
+  ],
+  modeHelp: [
+    'التلقائي يجرّب صفوفًا وأعمدة بالاتجاهين. خيار استغلال 100٪ يلغي الفواصل مؤقتًا. البنفسجي للاتجاه المُدخل والأخضر للقطع المدوّرة. استخدم الفاصل المطلوب إذا كانت آلة القص تحتاج إليه.',
+    'Auto tries both orientations and mixed layouts. 100% fit temporarily removes gaps. Purple marks the input orientation and teal marks rotated stickers. Keep the required gap if your cutter needs clearance.',
+  ],
+  layout: ['اتجاه الملصقات', 'Orientation'],
+  normal: ['كما أُدخلت', 'As entered'],
+  turned: ['مدوّرة 90°', 'Rotated 90°'],
+  mixed: ['طولي وعرضي', 'Mixed'],
+  noAutoFit: [
+    'الملصق لا يتّسع في أيّ من الاتجاهين. راجع الأبعاد.',
+    'Neither orientation fits. Check the dimensions.',
+  ],
+  restEdges: ['المتبقي عند الحواف', 'Outer remainder'],
   title: ['حاسبة توزيع الملصقات', 'Sticker layout calculator'],
   desc: [
     'احسب عدد الملصقات والهوامش والأوراق المطلوبة، وصدّر مخطط القص بالمقاس الفعلي.',

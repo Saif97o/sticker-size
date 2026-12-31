@@ -6,6 +6,10 @@ const layout = (changes) => calculate({ ...defaults, ...changes })
 test('original defaults and order totals', () => {
   const { usage, ...result } = layout({ wanted: 250 })
   assert.deepEqual(result, {
+    blocks: [{ x: 0, y: 0, w: 45e6, h: 45e6, cols: 4, rows: 5 }],
+    spacing: 15e6,
+    normal: 20,
+    turned: 0,
     cols: 4,
     rows: 5,
     total: 20,
