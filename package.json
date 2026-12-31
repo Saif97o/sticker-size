@@ -1,6 +1,6 @@
 {
   "name": "sticker-size",
-  "version": "2.1.0",
+  "version": "2.2.0",
   "private": true,
   "type": "module",
   "author": "Saif S. Seead",
@@ -14,7 +14,7 @@
   "devDependencies": {
     "@eslint/js": "10.0.1",
     "@fontsource-variable/manrope": "6.0.0",
-    "@fontsource-variable/vazirmatn": "6.0.2",
+    "@fontsource/ibm-plex-sans-arabic": "6.0.1",
     "esbuild": "0.28.2",
     "eslint": "10.17.0",
     "globals": "17.15.1",

@@ -11,7 +11,24 @@ const el = (id) => /** @type {HTMLElement} */ (document.getElementById(id))
 const input = (id) => /** @type {HTMLInputElement} */ (el(id))
 /** @param {string} id @param {string|number} value */
 const set = (id, value) => {
-  el(id).textContent = String(value)
+  const node = el(id)
+  const changed = node.textContent !== String(value)
+  if (!changed) return
+  if (
+    id === 'total' &&
+    node.textContent !== '–' &&
+    typeof node.animate === 'function' &&
+    !matchMedia('(prefers-reduced-motion: reduce)').matches
+  ) {
+    node.animate(
+      [
+        { opacity: 0.6, transform: 'translateY(3px)' },
+        { opacity: 1, transform: 'none' },
+      ],
+      { duration: 160 },
+    )
+  }
+  node.textContent = String(value)
 }
 /** @param {string} id @param {()=>void} action */
 const on = (id, action) => el(id).addEventListener('click', action)
@@ -26,6 +43,7 @@ const key = 'sticker-size.settings.v2'
 let job = { ...defaults },
   english = false,
   art = true,
+  grid = true,
   zoom = 1,
   timer = 0
 let dark = matchMedia('(prefers-color-scheme:dark)').matches
@@ -45,15 +63,23 @@ try {
     english = saved.english === true
     dark = saved.dark === true
     art = saved.art !== false
+    grid = saved.grid !== false
   }
 } catch {
   el('storage').hidden = false
 }
-let validJob = { ...job }
+let validJob = { ...job },
+  validMode = mode
 function save() {
-  if (result) validJob = { ...job }
+  if (result) {
+    validJob = { ...job }
+    validMode = mode
+  }
   try {
-    localStorage.setItem(key, JSON.stringify({ job: validJob, unit, english, dark, art, mode }))
+    localStorage.setItem(
+      key,
+      JSON.stringify({ job: validJob, unit, english, dark, art, grid, mode: validMode }),
+    )
   } catch {
     el('storage').hidden = false
   }
@@ -71,6 +97,7 @@ function translate() {
   root.dir = english ? 'ltr' : 'rtl'
   root.lang = english ? 'en' : 'ar'
   root.dataset.theme = dark ? 'dark' : 'light'
+  document.querySelector('meta[name=theme-color]')?.setAttribute('content', dark ? '#101d1a' : '#f6f5ef')
   document.title = t('title') + ' | Sticker Size'
   document.querySelector('meta[name=description]')?.setAttribute('content', t('desc'))
   const switcher = el('language').querySelector('span')
@@ -110,16 +137,21 @@ function size() {
   if (!result) return
   const w = viewport.clientWidth,
     h = viewport.clientHeight
-  const factor = Math.min((w - 88) / job.pw, (h - (w < 650 ? 87 : 71)) / job.ph) * zoom
+  const inset = w < 460 ? 74 : 110
+  const factor = Math.min((w - inset) / job.pw, (h - (w < 460 ? 68 : 92)) / job.ph) * zoom
   const width = Math.max(1, job.pw * factor),
     height = Math.max(1, job.ph * factor)
-  el('plane').style.paddingBottom = w < 650 ? '20px' : '0px'
-  el('plane').style.width = Math.max(w, width + 88) + 'px'
-  el('plane').style.height = Math.max(h, height + 65) + 'px'
+  const pitch = scale[unit] * factor
+  const step = Math.pow(10, Math.floor(Math.log10(18 / pitch)))
+  const spacing = [1, 2, 5, 10].map((n) => pitch * step * n).find((n) => n >= 12) || 18
+  panel.style.setProperty('--pitch', spacing + 'px')
+  panel.style.setProperty('--major', spacing * 5 + 'px')
+  el('plane').style.width = Math.max(w, width + inset) + 'px'
+  el('plane').style.height = Math.max(h, height + 68) + 'px'
   paper.style.width = width + 'px'
   paper.style.height = height + 'px'
-  el('dimW').hidden = width < 80
-  el('dimH').hidden = height < 80
+  el('dimW').hidden = width < Math.max(80, measure(job.pw).length * 8 + 20)
+  el('dimH').hidden = height < Math.max(80, measure(job.ph).length * 8 + 20)
   set('fit', Math.round(zoom * 100) + '%')
   el('fit').setAttribute('aria-label', el('fit').textContent + ' · ' + t('fit'))
   input('in').disabled = zoom >= 3
@@ -159,7 +191,8 @@ function updateMode() {
   if (mode === 'full') input('gap').value = '0'
   set('modeHint', t(mode === 'full' ? 'fullHint' : mode === 'auto' ? 'autoHint' : 'manualHint'))
 }
-for (const choice of /** @type {const} */ (['manual', 'auto', 'full'])) {
+const modes = /** @type {const} */ (['manual', 'auto', 'full'])
+for (const choice of modes) {
   on(choice, () => {
     if (!Number.isFinite(job.gap) && choice === 'full') job.gap = validJob.gap
     if (mode === 'full') input('gap').value = display(job.gap, unit)
@@ -191,10 +224,19 @@ function render() {
   for (const id of ['total', 'cols', 'rows', 'sheets', 'actual', 'extra']) {
     const n = r?.[/** @type {'total'|'cols'|'rows'|'sheets'|'actual'|'extra'} */ (id)]
     set(id, n ?? '–')
-    el(id).style.fontSize = n && n >= 1e5 ? 'clamp(11px,1.4vw,17px)' : ''
+    el(id).classList.toggle('long', !!n && n >= 1e5)
   }
   const mixed = !!r?.normal && !!r.turned
   el('breakdown').hidden = !r || mode === 'manual' || job.sw === job.sh
+  el('normal').parentElement?.toggleAttribute('hidden', mixed)
+  el('turned').parentElement?.toggleAttribute('hidden', mixed)
+  el('quickTotal').textContent = r ? String(r.total) : ''
+  el('quickTotal').classList.toggle('long', !!r && r.total > 999999)
+  el('mobileSummary').hidden = !r
+  el('paperTag').textContent = r ? dims(job.pw, job.ph) : '–'
+  panel.classList.toggle('plain', !grid)
+  el('mat').setAttribute('aria-pressed', String(grid))
+  el('summary').classList.toggle('largeCount', !!r && r.total >= 10000)
   el('cols').closest('.stats')?.classList.toggle('mixed', mixed)
   const labels = [
     ['cols', mixed ? t('normal') : t('cols')],
@@ -202,7 +244,7 @@ function render() {
     ['rest', mixed ? t('restEdges') : t('rest')],
   ]
   for (const [id, label] of labels) {
-    const node = document.querySelector('[data-word="' + id + '"]')
+    const node = el('summary').querySelector('[data-word="' + id + '"]')
     if (node) node.textContent = label
   }
   if (r) {
@@ -228,6 +270,7 @@ function render() {
   el('notice').hidden = !!r && !dense
   set('notice', message ? t(message) : dense ? t('dense') : '')
   el('live').hidden = !r
+
   el('printSheet').replaceChildren()
   printStyle.textContent = ''
   if (r) {
@@ -259,6 +302,7 @@ function preparePrint() {
 window.addEventListener('beforeprint', preparePrint)
 for (const id of fields) {
   input(id).addEventListener('input', () => {
+    el('toast').hidden = true
     job[id] = parse(input(id).value, id, unit)
     render()
   })
@@ -275,6 +319,7 @@ for (const node of document.querySelectorAll('[data-unit]'))
   })
 preset.addEventListener('change', () => {
   if (preset.value === 'custom') {
+    input('pw').focus()
     input('pw').select()
     return
   }
@@ -303,6 +348,7 @@ on('reset', () => {
   unit = 'mm'
   zoom = 1
   art = true
+  grid = true
   syncFields()
   render()
   toast('resetDone')
@@ -310,14 +356,74 @@ on('reset', () => {
 el('settings').addEventListener('submit', (event) => {
   event.preventDefault()
   render()
+  if (!result && mode === 'manual' && calculate(job, 'auto')) {
+    compare()
+    return
+  }
   if (!result) {
-    document.querySelector('input[aria-invalid=true]')?.scrollIntoView({ block: 'center' })
+    el('settings').querySelector('input[aria-invalid=true]')?.scrollIntoView({ block: 'center' })
+    const field = /** @type {HTMLInputElement|null} */ (
+      el('settings').querySelector('input[aria-invalid=true]')
+    )
+    field?.focus({ preventScroll: true })
     return
   }
   zoomTo(1)
-  if (innerWidth <= 800) panel.scrollIntoView({ block: 'center' })
-  toast('done')
+  compare()
 })
+on('mat', () => {
+  grid = !grid
+  render()
+})
+on('enterQty', () => {
+  input('wanted').focus()
+  input('wanted').scrollIntoView({ block: 'center' })
+})
+on('goResult', () => {
+  el('summary').focus({ preventScroll: true })
+  el('summary').scrollIntoView({ block: 'start' })
+})
+function compare() {
+  const options = el('options')
+  options.replaceChildren()
+  for (const choice of modes) {
+    const r = calculate(job, choice)
+    const button = document.createElement('button')
+    button.type = 'button'
+    button.disabled = !r
+    button.dataset.choice = choice
+    button.setAttribute('aria-pressed', String(choice === mode))
+    const label = document.createElement('strong')
+    label.textContent = t(choice)
+    const action = document.createElement('b')
+    action.textContent = !r ? t('noRoom') : t(mode === choice ? 'chosen' : 'selectPlan')
+    const sizes = document.createElement('span')
+    const gap = document.createElement('bdi')
+    gap.dir = 'ltr'
+    gap.textContent = measure(choice === 'full' ? 0 : job.gap)
+    sizes.append(t('spacing') + ' ', gap)
+    const info = document.createElement('span')
+    if (r) {
+      const pieces = document.createElement('bdi')
+      pieces.textContent = String(r.total)
+      info.append(pieces, ' ' + t('qtyShort') + ' · ')
+      const pct = document.createElement('bdi')
+      pct.dir = 'ltr'
+      pct.textContent = percent(r.usage)
+      info.append(pct)
+      if (job.wanted) info.append(' · ' + t('sheets') + ' ' + r.sheets)
+    }
+    button.append(label, sizes, action, info)
+    button.addEventListener('click', () => {
+      dialog.close()
+      el(choice).click()
+      if (innerWidth < 1024) panel.scrollIntoView({ block: 'center' })
+      toast('done')
+    })
+    options.append(button)
+  }
+  openDialog('compare', 'comparison')
+}
 on('theme', () => {
   dark = !dark
   translate()
@@ -339,7 +445,7 @@ on('fit', () => zoomTo(1))
 const expandIcon = el('expand').innerHTML
 function expand() {
   const full = panel.classList.toggle('full')
-  for (const node of document.querySelectorAll('header,footer,.intro,.details,form'))
+  for (const node of document.querySelectorAll('header,footer,.details,form,#mobileSummary,.skip'))
     node.toggleAttribute('inert', full)
   const btn = el('expand')
   btn.innerHTML = full ? el('close').innerHTML : expandIcon
@@ -357,7 +463,8 @@ document.addEventListener('keydown', (e) => {
 function openDialog(title, content) {
   set('dialogTitle', t(title))
   const limited = result && result.total > exportLimit
-  for (const id of ['guide', 'printing', 'downloads', 'fallback']) el(id).hidden = id !== content
+  for (const id of ['guide', 'printing', 'downloads', 'fallback', 'comparison'])
+    el(id).hidden = id !== content
   el('limit').hidden = !limited || !['printing', 'downloads'].includes(content)
   input('svg').disabled = input('confirm').disabled = !!limited
   dialog.showModal()

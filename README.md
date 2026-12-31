@@ -1,72 +1,73 @@
 <div align="center">
 
-<img src="./media/mark.svg" width="80" alt="Sticker Size">
+<a href="https://saif97o.github.io/sticker-size/"><img src="./media/cover.png" width="100%" alt="StickerSize · حاسبة توزيع الملصقات"></a>
 
-# Sticker Size
+# StickerSize
 
-**حاسبة توزيع الملصقات على ورق الطباعة**
+**قبل ما تقصّ أول ورقة، شوف كم ملصق يطلع منها.**
 
-Find a high-yield sticker layout, estimate paper quantities, and export actual-size cut outlines.
+Compare layouts, plan a print run and export cut outlines at actual size.
 
-<a href="https://saif97o.github.io/sticker-size/"><img src="./media/launch.svg" width="376" alt="افتح الحاسبة · Open calculator on GitHub Pages"></a>
+<a href="https://saif97o.github.io/sticker-size/"><img src="./media/launch.svg" width="376" alt="افتح الحاسبة · Open calculator"></a>
 
-[![Version 2.1.0](https://img.shields.io/badge/version-2.1.0-6841e8)](./package.json)
-[![JavaScript](https://img.shields.io/badge/JavaScript-ES2020-25253c?logo=javascript)](./src/app.js)
-[![Type checking](https://img.shields.io/badge/TypeScript-checkJs-305ea9?logo=typescript&logoColor=white)](./tsconfig.json)
-[![Tests](https://img.shields.io/badge/tests-node%3Atest-217653)](./tests/layout.test.mjs)
+[![Version 2.2.0](https://img.shields.io/badge/version-2.2.0-153F35)](./package.json)
+[![JavaScript](https://img.shields.io/badge/JavaScript-ES2020-153F35?logo=javascript)](./src/app.js)
+[![Type checking](https://img.shields.io/badge/TypeScript-checkJs-153F35?logo=typescript&logoColor=white)](./tsconfig.json)
+[![Tests](https://img.shields.io/badge/tests-node%3Atest-153F35)](./tests/)
+[![Build](https://img.shields.io/badge/build-esbuild-153F35?logo=esbuild)](./build.mjs)
 
 [العربية](#arabic) · [English](#english) · [Development](#development)
 
-<img src="./media/workspace.png" alt="الواجهة العربية للحاسبة ومعاينة توزيع 20 ملصقًا">
+<img src="./media/workspace.png" alt="المقاس والتوزيع وملخص الطباعة لورقة تحمل عشرين ملصقًا">
 
 </div>
 
 <a id="arabic"></a>
-## دليل الاستخدام
+## من المقاس إلى مخطط القصّ
 
-حاسبة للمطابع والمصممين تعرض عدد الملصقات في كل ورقة، والهوامش بعد التوسيط، ونسبة الورق التي تشغلها الملصقات. تعمل الحسابات محليًا في المتصفح، وتُحفظ آخر مقاسات صالحة واللغة والمظهر على الجهاز عند إتاحة التخزين.
+حاسبة للمطابع ومصممي الملصقات. شاهد التوزيع على الورقة، وقارن عدد الأوراق والقطع الزائدة قبل اعتماد الطلب. الحسابات محلية، وتبقى المقاسات والتفضيلات في المتصفح عند إتاحة التخزين.
 
-1. حدّد وحدة القياس واختر مقاسًا جاهزًا أو أدخل **المساحة القابلة للطباعة** بالعرض ثم الارتفاع.
-2. أدخل أبعاد الملصق والمسافة بين القطع. يبدّل زر السهمين العرض والارتفاع. في الوضع التلقائي يبقى العدد نفسه بعد التبديل.
-3. أدخل الكمية المطلوبة لمعرفة عدد الأوراق والكمية الفعلية والزيادة. تتحدّث المعاينة تلقائيًا.
-4. انسخ النتائج أو نزّلها بصيغة CSV. لتجهيز القص، صدّر ملف SVG أو اطبع الحدود بحجم 100% بعد مطابقة مقاس الورق وإيقاف الهوامش والرؤوس والتذييلات. قِس نسخة تجريبية أولًا.
+1. اختر وحدة القياس وأدخل **أبعاد المساحة القابلة للطباعة** أو اختر مقاسًا جاهزًا. احسب هوامش الطابعة والنزف ضمن تجهيز المقاس.
+2. أدخل عرض الملصق وارتفاعه والفاصل المطلوب للقصّ. أضف كمية الطلب لمعرفة عدد الأوراق والإنتاج الفعلي والزيادة.
+3. اضغط **احسب وقارن** واختر التوزيع المناسب. يحافظ الوضع اليدوي على الاتجاه، ويجرّب التلقائي الطول والعرض ودمجهما مع حفظ الفاصل. يمكنك تبديل بُعدَي الورقة أو الملصق في الوضع التلقائي دون تغيير العدد.
+4. انسخ الملخص أو نزّل النتائج بصيغة CSV. صدّر حدود القصّ بصيغة SVG أو اطبعها بالحجم الفعلي بعد مطابقة مقاس الورق وإيقاف الهوامش والرؤوس والتذييلات. قِس نسخة تجريبية أولًا.
 
-### اختيار طريقة التوزيع
+### طلب من 250 ملصقًا
 
-- **تلقائي** هو الوضع الافتراضي. يقارن اتجاهَي الملصق ويجرّب الجمع بينهما مع الحفاظ على الفاصل الذي أدخلته.
-- **استغلال 100٪** يوقف الفواصل مؤقتًا ويبحث عن توزيع كثيف دون تغيير مقاس الملصق. يعود الفاصل السابق عند مغادرة هذا الوضع. اختر التلقائي إذا كانت آلة القص تحتاج إلى فراغ.
-- **يدوي** يلتزم بالاتجاه الذي اخترته.
+ورقة قابلة للطباعة بمقاس **185 × 220 مم** وملصق **30 × 30 مم**. يغيّر الفاصل عدد الأوراق المطلوبة حتى لو بقي المقاس ثابتًا.
 
-يعرض اللون البنفسجي القطع بالاتجاه المُدخل والأخضر القطع المدوّرة. على ورقة 100 × 120 مم، تتّسع ثلاثة ملصقات 60 × 40 مم واثنان باتجاه معاكس بلا فواصل، فتصل التغطية إلى 100٪. تعتمد النسبة الفعلية على الأبعاد.
+| الفاصل | ملصقات في الورقة | التغطية | الأوراق | الإنتاج | الزيادة |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| 15 مم | 20 | 44.2% | 13 | 260 | 10 |
+| 0 مم | 42 | 92.9% | 6 | 252 | 2 |
 
-### مثال من المطبعة
+**استغلال 100٪** يلغي الفاصل مؤقتًا ويحافظ على قياس الملصق. يعود الفاصل عند الرجوع إلى التلقائي. استخدمه فقط إذا كانت طريقة القصّ تسمح بتلامس الحواف. التغطية الفعلية تعتمد على المقاسات وتظهر في الملخص.
 
-| البند | القيمة |
-| ---: | ---: |
-| الورقة | <bdi dir="ltr">185 × 220 mm</bdi> |
-| الملصق | <bdi dir="ltr">30 × 30 mm</bdi> |
-| المسافة بين القطع | 15 مم |
-| الأعمدة × الصفوف | <bdi dir="ltr">4 × 5 = 20</bdi> |
-| الهامش يمينًا ويسارًا | 10 مم لكل جانب |
-| الهامش أعلى وأسفل | 5 مم لكل جانب |
-| طلب 250 قطعة | 13 ورقة، 260 قطعة، 10 إضافية |
+<p align="center">
+<img src="./media/compare.png" width="310" alt="مقارنة طرق التوزيع لطلب من 250 ملصقًا">
+</p>
+
+<details>
+<summary>واجهة الهاتف كاملة · Full mobile workspace</summary>
+<p align="center"><img src="./media/mobile.png" width="360" alt="Arabic mobile workspace with live preview, controls and print summary"></p>
+</details>
 
 <a id="english"></a>
-## English
+## Plan a sheet
 
-Choose a paper preset or enter the printable width and height in mm, cm or inches. Set the sticker dimensions and the gap **between** stickers. Auto compares both orientations and mixed layouts with the chosen gap. **100% fit** temporarily removes the gap while keeping the sticker size fixed. Switch back to restore it. Manual follows the entered orientation. Enter the order quantity to calculate full sheets, yield and surplus.
+Enter the printable area, sticker dimensions and cut gap in mm, cm or inches. Add the order quantity to see full sheets, yield and surplus. **Calculate & compare** lets you review all three options and apply one directly to the preview.
 
-- Switch between Arabic and English, light and dark modes. Settings stay in the current browser when local storage is available.
-- Inspect the sheet at different zoom levels. Hide the illustrated motif to see the grid alone.
-- Copy the summary or export a UTF-8 CSV. Download the SVG for physical cut outlines. The sample artwork is preview-only.
-- To print or save a PDF, choose matching paper, actual size (100%), zero margins and no headers or footers. Measure a test print before production.
+- **Manual** keeps your orientation. **Auto** considers both directions and mixed arrangements at the specified gap.
+- **100% fit** temporarily removes the gap. Use it only if adjacent edges can share a cut. The sticker dimensions stay fixed and the summary shows actual coverage.
+- Zoom in, hide the artwork or toggle the cutting mat grid. Orange stickers follow the entered orientation. Green ones turn 90°. The summary also lists the counts in each direction.
+- Copy the results, download CSV or export the outlines as SVG. For printing, match the sheet size, select actual size, disable margins and headers, then measure a test print.
+- Switch languages and themes without losing the job. Settings stay in the browser when local storage is available.
 
-<div align="center">
-<a href="./media/dark.png"><img src="./media/dark.png" alt="English desktop layout in dark mode" width="69%"></a>
-<a href="./media/mobile.png"><img src="./media/mobile.png" alt="Arabic phone layout" width="18%"></a>
-</div>
+<img src="./media/dark.png" alt="Three 60 × 40 mm stickers and two rotated ones fill a 100 × 120 mm sheet with no gap">
 
-### Calculation and limits
+### How the calculation works
+
+The sheet above holds three 60 × 40 mm stickers alongside two rotated ones. Together they cover all 100 × 120 mm. For an order of 250, that is 50 sheets with no surplus.
 
 Each uniform block uses `floor((sheet + gap) / (sticker + gap))`. The remaining space is split evenly across opposite edges. Usage counts sticker area only. The optimizer searches horizontal and vertical bands, with extra recursive splits and interlocking patterns on smaller grids. Large grids use a bounded search. The best layout found is shown. A global optimum and 100% coverage are not guaranteed. Allow for printer margins and bleed when entering dimensions.
 
@@ -97,6 +98,7 @@ GitHub Pages deployment uses the root of `main` with `.nojekyll`. The launch but
 
 ## Credits
 
-**Designed & Developed by Saif S. Seead.** © 2026
+**Designed & Developed by Saif S. Seead**  
+GitHub · @saifiv &nbsp; · &nbsp; © 2026 &nbsp; · &nbsp; [Project repository](https://github.com/Saif97o/sticker-size)
 
-[Manrope](./media/manrope-LICENSE.txt) and [Vazirmatn](./media/vazirmatn-LICENSE.txt) are bundled under their respective SIL Open Font Licenses. These font licenses cover the fonts only.
+[Manrope](./media/manrope-LICENSE.txt) and [IBM Plex Sans Arabic](./media/plex-LICENSE.txt) are bundled under their respective SIL Open Font Licenses. These font licenses cover the fonts only.
