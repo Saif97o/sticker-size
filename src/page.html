@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; style-src 'self' 'unsafe-inline'; connect-src 'self'">
+<title>حاسبة توزيع الملصقات | Sticker Size</title>
+<meta name="description" content="احسب عدد الملصقات والهوامش والأوراق المطلوبة، وصدّر مخطط القص بالمقاس الفعلي.">
+<meta name="author" content="Saif S. Seead">
+<meta property="og:title" content="Sticker Size · حاسبة توزيع الملصقات">
+<meta property="og:description" content="Plan sticker sheets, calculate paper quantities and export cut outlines.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://saif97o.github.io/sticker-size/media/workspace.png">
+<meta property="og:url" content="https://saif97o.github.io/sticker-size/">
+<link rel="icon" href="./media/mark.svg" type="image/svg+xml">
+<link rel="preload" as="font" href="./media/manrope.woff2" type="font/woff2" crossorigin>
+<link rel="preload" as="font" href="./media/vazirmatn.woff2" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="./media/style.css">
+<script defer src="./media/app.js"></script>
+</head>
+<body>
+<header><div class="wrap nav">
+ <div class="brand" dir="ltr"><img src="media/mark.svg" width="40" height="40" alt="">Sticker<span>Size</span></div>
+ <nav><button id="help" data-name="help">{icon:help}{word:help}</button><i></i>
+ <button id="language">{icon:globe}<span lang="en">English</span></button>
+ <button id="theme" class="tool" data-name="dark">{icon:moon}{icon:sun}</button></nav>
+</div></header>
+<main class="wrap">
+ <div class="intro">
+ <div><h1>{word:title}</h1><p>{word:subtitle}</p></div>
+ <div class="actions"><button id="print" class="surface">{icon:print}{word:print}</button><button id="export" class="ink">{icon:export}{word:export}{icon:down}</button></div>
+ </div>
+ <div class="workspace">
+ <form class="panel" id="settings" novalidate>
+ <div class="bar"><h2>{icon:settings}{word:settings}</h2><button type="button" id="reset">{icon:reset}{word:reset}</button></div>
+ <div class="inputs">
+ <div class="section">
+ <div class="line"><h3>{icon:sheet}{word:paper}</h3>
+ <div class="segments" role="group" data-label="unit" dir="ltr"><button type="button" data-unit="mm">mm</button><button type="button" data-unit="cm">cm</button><button type="button" data-unit="in">in</button></div></div>
+ <div class="select"><select id="preset" data-label="paper">
+ <option value="custom" data-word="custom">مخصص</option>
+ <option value="185,220">185 × 220 mm</option><option value="210,297">A4 · 210 × 297 mm</option>
+ <option value="297,420">A3 · 297 × 420 mm</option><option value="320,450">SRA3 · 320 × 450 mm</option>
+ <option value="148,210">A5 · 148 × 210 mm</option><option value="215.9,279.4">Letter · 8.5 × 11 in</option>
+ </select>{icon:down}</div>
+ {pair:pw,ph,swapPaper}
+ </div>
+ <div class="section">
+ <h3>{icon:sticker}{word:sticker}</h3>
+ {pair:sw,sh,swapSticker}
+ <div class="last">{field:gap,gap}{field:wanted,wanted}</div>
+ </div>
+ <p id="error" role="alert" hidden></p>
+ <button class="primary" type="submit" id="calculate">{icon:grid}{word:calc}</button>
+ </div>
+ </form>
+ <section class="panel preview" id="preview">
+ <div class="bar"><h2>{icon:show}{word:preview}<span id="live">{word:live}</span></h2>
+ <div class="tools">{tool:art,art,art}<i></i>{tool:expand,expand,expand}</div></div>
+ <div class="stage">
+ <div class="viewport" tabindex="0" role="region" data-label="preview">
+ <div id="plane"><div id="paper" role="img"><span id="dimW" dir="ltr"></span><span id="dimH" dir="ltr"></span><div id="drawing"></div></div></div>
+ </div>
+ <div id="notice" hidden></div>
+ <div class="zoom" dir="ltr">{tool:out,zoomOut,minus}<button id="fit" data-name="fit">100%</button>{tool:in,zoomIn,plus}</div>
+ </div>
+ <div class="stats" aria-live="polite" aria-atomic="true">{stat:total,grid}{stat:cols,cols}{stat:rows,rows}
+ <div class="stat"><div class="donut"></div><div><strong id="usage" dir="ltr">–</strong>{word:usage}</div></div></div>
+ </section>
+ </div>
+ <section class="panel details">
+ <div class="bar"><h2>{icon:info}{word:more}</h2><button id="copy">{icon:copy}{word:copy}</button></div>
+ <div class="detailsGrid">{datum:used}{datum:rest}{datum:margin}</div>
+ <div class="detailsGrid" id="order">{datum:sheets}{datum:actual}{datum:extra}</div>
+ <p id="qtyHint">{word:qtyHint}</p>
+ </section>
+ <p id="storage" hidden>{word:storage}</p>
+</main>
+<footer class="wrap"><span dir="ltr">© 2026 Sticker Size · v2.0.0</span><span>{word:credits} <bdi>Saif S. Seead</bdi></span></footer>
+<dialog aria-labelledby="dialogTitle">
+ <div class="bar"><h2 id="dialogTitle"></h2>{tool:close,close,close}</div>
+ <div class="dialogBody">
+ <ol id="guide"><li>{word:step1}</li><li>{word:step2}</li><li>{word:step3}</li><li>{word:step4}</li></ol>
+ <div id="downloads"><button id="svg" class="surface">{icon:sticker}{word:svg}<b>SVG</b></button>
+ <button id="csv" class="surface">{icon:grid}{word:csv}<b>CSV</b></button><p>{word:exportHint}</p></div>
+ <div id="printing"><p>{word:printHint}</p><button id="confirm" class="primary">{icon:print}{word:print}</button></div>
+ <p id="limit">{word:limit}</p>
+ <textarea id="fallback" readonly data-label="copy"></textarea>
+ </div>
+</dialog>
+<div id="toast" role="status" hidden></div>
+<div id="printSheet"></div>
+<noscript>يرجى تشغيل JavaScript لاستخدام الحاسبة. Please enable JavaScript.</noscript>
+</body></html>
