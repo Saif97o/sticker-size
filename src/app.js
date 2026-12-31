@@ -1,5 +1,5 @@
-import { defaults, parse, calculate, display, scale } from './layout.js'
-import { preview, cutFile, exportLimit } from './graphics.js'
+import { defaults, parse, calculate, percent, display, scale } from './layout.js'
+import { preview, cutFile, exportLimit, denseSheet } from './graphics.js'
 import { words } from './words.js'
 
 /** @typedef {import('./layout.js').Job} Job */
@@ -31,11 +31,14 @@ let job = { ...defaults },
 let dark = matchMedia('(prefers-color-scheme:dark)').matches
 /** @type {Unit} */
 let unit = 'mm'
-let result = calculate(job)
+/** @type {import('./layout.js').Mode} */
+let mode = 'auto'
+let result = calculate(job, mode)
 try {
   const saved = JSON.parse(localStorage.getItem(key) || 'null')
   if (saved) {
-    if (fields.every((id) => Number.isSafeInteger(saved.job?.[id])) && calculate(saved.job)) {
+    if (['auto', 'manual', 'full'].includes(saved.mode)) mode = saved.mode
+    if (fields.every((id) => Number.isSafeInteger(saved.job?.[id])) && calculate(saved.job, mode)) {
       for (const id of fields) job[id] = saved.job[id]
     }
     if (Object.hasOwn(scale, saved.unit)) unit = saved.unit
@@ -50,7 +53,7 @@ let validJob = { ...job }
 function save() {
   if (result) validJob = { ...job }
   try {
-    localStorage.setItem(key, JSON.stringify({ job: validJob, unit, english, dark, art }))
+    localStorage.setItem(key, JSON.stringify({ job: validJob, unit, english, dark, art, mode }))
   } catch {
     el('storage').hidden = false
   }
@@ -146,8 +149,27 @@ function validate(message, bad) {
   el('error').hidden = !message
   set('error', message ? t(message) : '')
 }
+
+/** @param {import('./layout.js').Result} r */
+const orientation = (r) => t(r.normal && r.turned ? 'mixed' : r.turned ? 'turned' : 'normal')
+function updateMode() {
+  for (const node of document.querySelectorAll('[data-mode]'))
+    node.setAttribute('aria-pressed', String(node.id === mode))
+  input('gap').disabled = mode === 'full'
+  if (mode === 'full') input('gap').value = '0'
+  set('modeHint', t(mode === 'full' ? 'fullHint' : mode === 'auto' ? 'autoHint' : 'manualHint'))
+}
+for (const choice of /** @type {const} */ (['manual', 'auto', 'full'])) {
+  on(choice, () => {
+    if (!Number.isFinite(job.gap) && choice === 'full') job.gap = validJob.gap
+    if (mode === 'full') input('gap').value = display(job.gap, unit)
+    mode = choice
+    render()
+  })
+}
 function render() {
-  result = calculate(job)
+  updateMode()
+  result = calculate(job, mode)
   const r = result,
     bad = fields.filter((id) => !Number.isFinite(job[id]))
   el('plane').hidden = !r
@@ -159,7 +181,9 @@ function render() {
         : 'invalid'
     : r
       ? null
-      : 'noFit'
+      : mode === 'manual'
+        ? 'noFit'
+        : 'noAutoFit'
   validate(message, bad.length ? bad : r ? [] : ['sw', 'sh'])
   const match = job.pw / scale.mm + ',' + job.ph / scale.mm
   preset.dir = 'ltr'
@@ -169,7 +193,28 @@ function render() {
     set(id, n ?? '–')
     el(id).style.fontSize = n && n >= 1e5 ? 'clamp(11px,1.4vw,17px)' : ''
   }
-  set('usage', r ? Number(r.usage.toFixed(1)) + '%' : '–')
+  const mixed = !!r?.normal && !!r.turned
+  el('breakdown').hidden = !r || mode === 'manual' || job.sw === job.sh
+  el('cols').closest('.stats')?.classList.toggle('mixed', mixed)
+  const labels = [
+    ['cols', mixed ? t('normal') : t('cols')],
+    ['rows', mixed ? t('turned') : t('rows')],
+    ['rest', mixed ? t('restEdges') : t('rest')],
+  ]
+  for (const [id, label] of labels) {
+    const node = document.querySelector('[data-word="' + id + '"]')
+    if (node) node.textContent = label
+  }
+  if (r) {
+    set('layout', orientation(r))
+    set('normal', r.normal)
+    set('turned', r.turned)
+    if (mixed) {
+      set('cols', r.normal)
+      set('rows', r.turned)
+    }
+  }
+  set('usage', r ? percent(r.usage) : '–')
   root.style.setProperty('--usage', (r?.usage || 0) + '%')
   set('used', r ? dims(r.usedW, r.usedH) : '–')
   set('rest', r ? dims(r.remW, r.remH) : '–')
@@ -179,7 +224,7 @@ function render() {
   for (const id of ['export', 'copy', 'print', 'fit', 'in', 'out']) input(id).disabled = !r
   el('art').setAttribute('aria-pressed', String(art))
   paper.hidden = !r
-  const dense = r && Math.max(r.cols, r.rows) > 260
+  const dense = r && denseSheet(r)
   el('notice').hidden = !!r && !dense
   set('notice', message ? t(message) : dense ? t('dense') : '')
   el('live').hidden = !r
@@ -190,7 +235,13 @@ function render() {
     set('dimH', measure(job.ph))
     paper.setAttribute(
       'aria-label',
-      t('preview') + ' ' + dims(job.pw, job.ph) + ', ' + r.cols + ' × ' + r.rows + ' = ' + r.total,
+      t('preview') +
+        ' ' +
+        dims(job.pw, job.ph) +
+        ', ' +
+        (mixed ? r.normal + ' + ' + r.turned : r.cols + ' × ' + r.rows) +
+        ' = ' +
+        r.total,
     )
     // SVGs interpolate only validated numeric measurements and internal constants.
     el('drawing').innerHTML = preview(job, r, art)
@@ -248,6 +299,7 @@ on('swapPaper', () => swap('pw', 'ph'))
 on('swapSticker', () => swap('sw', 'sh'))
 on('reset', () => {
   job = { ...defaults }
+  mode = 'auto'
   unit = 'mm'
   zoom = 1
   art = true
@@ -269,7 +321,7 @@ el('settings').addEventListener('submit', (event) => {
 on('theme', () => {
   dark = !dark
   translate()
-  save()
+  render()
 })
 on('language', () => {
   english = !english
@@ -293,6 +345,7 @@ function expand() {
   btn.innerHTML = full ? el('close').innerHTML : expandIcon
   btn.setAttribute('aria-expanded', String(full))
   translate()
+  render()
   zoomTo(1)
   btn.focus()
 }
@@ -324,13 +377,21 @@ function summary() {
   return [
     [t('paper'), dims(job.pw, job.ph)],
     [t('sticker'), dims(job.sw, job.sh)],
-    [t('gap'), measure(job.gap)],
-    [t('cols'), r.cols],
-    [t('rows'), r.rows],
+    [t('mode'), t(mode)],
+    [t('gap'), measure(r.spacing)],
+    [t('layout'), orientation(r)],
+    [t('normal'), r.normal],
+    [t('turned'), r.turned],
+    ...(r.normal && r.turned
+      ? []
+      : [
+          [t('cols'), r.cols],
+          [t('rows'), r.rows],
+        ]),
     [t('total'), r.total],
     [t('usage'), el('usage').textContent],
     [t('used'), dims(r.usedW, r.usedH)],
-    [t('rest'), dims(r.remW, r.remH)],
+    [t(r.normal && r.turned ? 'restEdges' : 'rest'), dims(r.remW, r.remH)],
     [t('margin'), dims(r.x, r.y)],
     [t('wanted'), job.wanted],
     [t('sheets'), r.sheets],

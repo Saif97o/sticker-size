@@ -15,8 +15,8 @@
 <link rel="icon" href="./media/mark.svg" type="image/svg+xml">
 <link rel="preload" as="font" href="./media/manrope.woff2" type="font/woff2" crossorigin>
 <link rel="preload" as="font" href="./media/vazirmatn.woff2" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="./media/style.css">
-<script defer src="./media/app.js"></script>
+<link rel="stylesheet" href="./media/style.css?v=2.1.0">
+<script defer src="./media/app.js?v=2.1.0"></script>
 </head>
 <body>
 <header><div class="wrap nav">
@@ -50,7 +50,13 @@
  {pair:sw,sh,swapSticker}
  <div class="last">{field:gap,gap}{field:wanted,wanted}</div>
  </div>
- <p id="error" role="alert" hidden></p>
+ <div class="modePicker" role="group" data-label="mode">
+ <button id="manual" type="button" data-mode="manual">{word:manual}</button>
+ <button id="auto" type="button" data-mode="auto">{word:auto}</button>
+ <button id="full" type="button" data-mode="full">{word:full}</button>
+ </div>
+ <p id="modeHint"></p>
+ <p id="error"  role="alert" hidden></p>
  <button class="primary" type="submit" id="calculate">{icon:grid}{word:calc}</button>
  </div>
  </form>
@@ -70,17 +76,18 @@
  </div>
  <section class="panel details">
  <div class="bar"><h2>{icon:info}{word:more}</h2><button id="copy">{icon:copy}{word:copy}</button></div>
+ <div class="detailsGrid breakdown" id="breakdown" hidden>{datum:layout}{datum:normal}{datum:turned}</div>
  <div class="detailsGrid">{datum:used}{datum:rest}{datum:margin}</div>
  <div class="detailsGrid" id="order">{datum:sheets}{datum:actual}{datum:extra}</div>
  <p id="qtyHint">{word:qtyHint}</p>
  </section>
  <p id="storage" hidden>{word:storage}</p>
 </main>
-<footer class="wrap"><span dir="ltr">© 2026 Sticker Size · v2.0.0</span><span>{word:credits} <bdi>Saif S. Seead</bdi></span></footer>
+<footer class="wrap"><span dir="ltr">© 2026 Sticker Size · v2.1.0</span><span>{word:credits} <bdi>Saif S. Seead</bdi></span></footer>
 <dialog aria-labelledby="dialogTitle">
  <div class="bar"><h2 id="dialogTitle"></h2>{tool:close,close,close}</div>
  <div class="dialogBody">
- <ol id="guide"><li>{word:step1}</li><li>{word:step2}</li><li>{word:step3}</li><li>{word:step4}</li></ol>
+ <ol id="guide"><li>{word:step1}</li><li>{word:modeHelp}</li><li>{word:step2}</li><li>{word:step3}</li><li>{word:step4}</li></ol>
  <div id="downloads"><button id="svg" class="surface">{icon:sticker}{word:svg}<b>SVG</b></button>
  <button id="csv" class="surface">{icon:grid}{word:csv}<b>CSV</b></button><p>{word:exportHint}</p></div>
  <div id="printing"><p>{word:printHint}</p><button id="confirm" class="primary">{icon:print}{word:print}</button></div>

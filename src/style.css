@@ -1029,3 +1029,73 @@ textarea {
     margin-top: 3px;
   }
 }
+.modePicker {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1.35fr;
+  gap: 3px;
+  margin-top: 18px;
+  border-radius: 12px;
+  padding: 4px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+}
+.modePicker button {
+  font-size: 13px;
+  min-height: 37px;
+  padding: 0 4px;
+  border-radius: 8px;
+  color: var(--muted);
+}
+.modePicker [aria-pressed='true'] {
+  color: var(--accent);
+  background: var(--card);
+  box-shadow: 0 1px 5px #23176225;
+}
+#modeHint {
+  font-size: 12px;
+  margin-top: 8px;
+  line-height: 1.65;
+}
+#settings .primary {
+  margin-top: 14px;
+}
+.control:has(#gap:disabled) {
+  background: var(--bg);
+}
+#gap:disabled {
+  color: var(--muted);
+  opacity: 1;
+}
+#breakdown {
+  border-bottom: 1px solid var(--border);
+}
+#normal,
+#turned {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+#normal:before,
+#turned:before {
+  content: '';
+  width: 9px;
+  height: 9px;
+  border-radius: 3px;
+  background: #7653ef;
+}
+#turned:before {
+  background: #147d79;
+}
+.stats.mixed .stat:nth-child(2) .stat-icon,
+.stats.mixed .stat:nth-child(3) .stat-icon {
+  background: #7653ef;
+  color: white;
+}
+.stats.mixed .stat:nth-child(3) .stat-icon {
+  background: #147d79;
+}
+@media (max-width: 370px) {
+  .modePicker button {
+    font-size: 12px;
+  }
+}
