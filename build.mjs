@@ -3,17 +3,17 @@ import { readFile, writeFile, copyFile } from 'node:fs/promises'
 import { words } from './src/words.js'
 import { icon } from './src/icons.mjs'
 
-for (const [font, subset] of [
-  ['manrope', 'latin'],
-  ['vazirmatn', 'arabic'],
-]) {
-  const path = 'node_modules/@fontsource-variable/' + font
+const latin = 'node_modules/@fontsource-variable/manrope'
+const arabic = 'node_modules/@fontsource/ibm-plex-sans-arabic'
+await copyFile(latin + '/files/manrope-latin-wght-normal.woff2', 'media/manrope.woff2')
+await copyFile(latin + '/LICENSE', 'media/manrope-LICENSE.txt')
+for (const weight of [400, 600, 700]) {
   await copyFile(
-    path + '/files/' + font + '-' + subset + '-wght-normal.woff2',
-    'media/' + font + '.woff2',
+    arabic + '/files/ibm-plex-sans-arabic-arabic-' + weight + '-normal.woff2',
+    'media/plex-' + weight + '.woff2',
   )
-  await copyFile(path + '/LICENSE', 'media/' + font + '-LICENSE.txt')
 }
+await copyFile(arabic + '/LICENSE', 'media/plex-LICENSE.txt')
 await build({
   entryPoints: ['src/app.js', 'src/style.css'],
   outdir: 'media',
@@ -54,20 +54,12 @@ const field = (id, k) =>
   '</span></label>'
 const pair = (a, b, k) =>
   '<div class="pair">' + field(a, 'width') + tool(k, k, 'swap') + field(b, 'height') + '</div>'
-const stat = (key, i) =>
-  '<div class="stat"><div class="stat-icon">' +
-  icon(i) +
-  '</div><div><strong id="' +
-  key +
-  '" dir="ltr">–</strong>' +
-  word(key) +
-  '</div></div>'
 const datum = (k) => '<div>' + word(k) + '<bdi id="' + k + '">–</bdi></div>'
 const html = await readFile('src/page.html', 'utf8')
 await writeFile(
   'index.html',
   html.replace(/\{(\w+):([\w,]+)\}/g, (_, fn, args) =>
-    ({ word, tool, pair, stat, datum, icon, field })[fn](...args.split(',')),
+    ({ word, tool, pair, datum, icon, field })[fn](...args.split(',')),
   ),
 )
 for (const old of ['cccc.html', 'حاسبة_توزيع_الستيكرات_معدلة.html']) {

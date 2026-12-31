@@ -6,32 +6,35 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; style-src 'self' 'unsafe-inline'; connect-src 'self'">
 <title>حاسبة توزيع الملصقات | Sticker Size</title>
 <meta name="description" content="احسب عدد الملصقات والهوامش والأوراق المطلوبة، وصدّر مخطط القص بالمقاس الفعلي.">
+<link rel="canonical" href="https://saif97o.github.io/sticker-size/">
+<meta name="theme-color" content="#f6f5ee">
+<meta property="og:image:alt" content="Sticker Size — حاسبة توزيع الملصقات">
+<meta property="og:site_name" content="Sticker Size">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="author" content="Saif S. Seead">
 <meta property="og:title" content="Sticker Size · حاسبة توزيع الملصقات">
 <meta property="og:description" content="Plan sticker sheets, calculate paper quantities and export cut outlines.">
 <meta property="og:type" content="website">
-<meta property="og:image" content="https://saif97o.github.io/sticker-size/media/workspace.png">
+<meta property="og:image" content="https://saif97o.github.io/sticker-size/media/cover.png">
 <meta property="og:url" content="https://saif97o.github.io/sticker-size/">
-<link rel="icon" href="./media/mark.svg" type="image/svg+xml">
+<link rel="icon" href="./media/mark.svg?v=2.2.0" type="image/svg+xml">
 <link rel="preload" as="font" href="./media/manrope.woff2" type="font/woff2" crossorigin>
-<link rel="preload" as="font" href="./media/vazirmatn.woff2" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="./media/style.css?v=2.1.0">
-<script defer src="./media/app.js?v=2.1.0"></script>
+<link rel="preload" as="font" href="./media/plex-600.woff2" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="./media/style.css?v=2.2.0">
+<script defer src="./media/app.js?v=2.2.0"></script>
 </head>
 <body>
+<a class="skip" href="#settings">{word:jump}</a>
 <header><div class="wrap nav">
- <div class="brand" dir="ltr"><img src="media/mark.svg" width="40" height="40" alt="">Sticker<span>Size</span></div>
+ <div class="identity">
+ <div class="brand" dir="ltr"><img src="media/mark.svg?v=2.2.0" width="40" height="40" alt="">StickerSize</div><h1>{word:title}</h1></div>
  <nav><button id="help" data-name="help">{icon:help}{word:help}</button><i></i>
  <button id="language">{icon:globe}<span lang="en">English</span></button>
  <button id="theme" class="tool" data-name="dark">{icon:moon}{icon:sun}</button></nav>
 </div></header>
 <main class="wrap">
- <div class="intro">
- <div><h1>{word:title}</h1><p>{word:subtitle}</p></div>
- <div class="actions"><button id="print" class="surface">{icon:print}{word:print}</button><button id="export" class="ink">{icon:export}{word:export}{icon:down}</button></div>
- </div>
  <div class="workspace">
- <form class="panel" id="settings" novalidate>
+ <form class="panel" id="settings" tabindex="-1" novalidate>
  <div class="bar"><h2>{icon:settings}{word:settings}</h2><button type="button" id="reset">{icon:reset}{word:reset}</button></div>
  <div class="inputs">
  <div class="section">
@@ -50,6 +53,7 @@
  {pair:sw,sh,swapSticker}
  <div class="last">{field:gap,gap}{field:wanted,wanted}</div>
  </div>
+ <h3 class="modeHeader">{icon:grid}{word:mode}</h3>
  <div class="modePicker" role="group" data-label="mode">
  <button id="manual" type="button" data-mode="manual">{word:manual}</button>
  <button id="auto" type="button" data-mode="auto">{word:auto}</button>
@@ -57,37 +61,62 @@
  </div>
  <p id="modeHint"></p>
  <p id="error"  role="alert" hidden></p>
- <button class="primary" type="submit" id="calculate">{icon:grid}{word:calc}</button>
+ <button class="primary" type="submit" id="calculate" aria-describedby="modeHint" aria-haspopup="dialog">{icon:compare}{word:calc}</button>
  </div>
  </form>
  <section class="panel preview" id="preview">
- <div class="bar"><h2>{icon:show}{word:preview}<span id="live">{word:live}</span></h2>
- <div class="tools">{tool:art,art,art}<i></i>{tool:expand,expand,expand}</div></div>
+
+ <div class="bar matHead">
+  <h2>{icon:corners}{word:preview}<span id="live">{word:live}</span></h2>
+  <div class="tools">{tool:art,art,art}{tool:mat,mat,grid}<i></i>{tool:expand,expand,expand}</div>
+ </div>
  <div class="stage">
  <div class="viewport" tabindex="0" role="region" data-label="preview">
- <div id="plane"><div id="paper" role="img"><span id="dimW" dir="ltr"></span><span id="dimH" dir="ltr"></span><div id="drawing"></div></div></div>
+ <div id="plane"><div id="paper" role="img">
+ <span id="dimW" dir="ltr"></span><span id="dimH" dir="ltr"></span>
+ <div id="drawing"></div>
+ </div></div>
  </div>
  <div id="notice" hidden></div>
+ </div>
+ <div class="matFoot">
+ <span class="stock">{icon:sheet}<bdi dir="ltr" id="paperTag"></bdi></span>
  <div class="zoom" dir="ltr">{tool:out,zoomOut,minus}<button id="fit" data-name="fit">100%</button>{tool:in,zoomIn,plus}</div>
  </div>
- <div class="stats" aria-live="polite" aria-atomic="true">{stat:total,grid}{stat:cols,cols}{stat:rows,rows}
- <div class="stat"><div class="donut"></div><div><strong id="usage" dir="ltr">–</strong>{word:usage}</div></div></div>
  </section>
+ <div id="mobileSummary" hidden><span><bdi id="quickTotal"></bdi> {word:total}</span><button id="goResult">{word:resultJump}{icon:arrow}</button></div>
+ <section id="summary" class="panel details" tabindex="-1">
+ <div class="bar"><h2>{icon:stack}{word:results}</h2>{tool:copy,copy,copy}</div>
+ <div class="ticket">
+ <div class="stats" aria-live="polite" aria-atomic="true">
+ <div class="yield"><div><strong id="total" dir="ltr">–</strong>{word:total}</div><img src="./media/proof.svg" width="88" height="78" alt=""></div>
+ <div class="axes">
+ <div>{icon:cols}<strong id="cols" dir="ltr">–</strong>{word:cols}</div>
+ <div>{icon:rows}<strong id="rows" dir="ltr">–</strong>{word:rows}</div>
  </div>
- <section class="panel details">
- <div class="bar"><h2>{icon:info}{word:more}</h2><button id="copy">{icon:copy}{word:copy}</button></div>
+ <div class="coverage">{word:usage}<strong id="usage" dir="ltr">–</strong></div>
+ <div class="meter" aria-hidden="true"></div>
+ </div>
+ <div class="perforation"></div>
  <div class="detailsGrid breakdown" id="breakdown" hidden>{datum:layout}{datum:normal}{datum:turned}</div>
  <div class="detailsGrid">{datum:used}{datum:rest}{datum:margin}</div>
- <div class="detailsGrid" id="order">{datum:sheets}{datum:actual}{datum:extra}</div>
- <p id="qtyHint">{word:qtyHint}</p>
+ <div class="detailsGrid" id="order" aria-live="polite">{datum:sheets}{datum:actual}{datum:extra}</div>
+ <div id="qtyHint"><p>{word:qtyHint}</p><button id="enterQty">{word:qtyJump}{icon:arrow}</button></div>
+ <div class="actions">
+ <button id="export" class="primary" aria-haspopup="dialog">{icon:export}{word:export}</button>
+ <button id="print" class="surface" aria-haspopup="dialog">{icon:print}{word:print}</button>
+ </div>
+ </div>
  </section>
+ </div>
  <p id="storage" hidden>{word:storage}</p>
 </main>
-<footer class="wrap"><span dir="ltr">© 2026 Sticker Size · v2.1.0</span><span>{word:credits} <bdi>Saif S. Seead</bdi></span></footer>
+<footer class="wrap"><span dir="ltr">© 2026 Sticker Size · v2.2.0</span><span dir="ltr" lang="en">Designed &amp; Developed by <b>Saif S. Seead</b> · GitHub&nbsp;@saifiv</span></footer>
 <dialog aria-labelledby="dialogTitle">
  <div class="bar"><h2 id="dialogTitle"></h2>{tool:close,close,close}</div>
  <div class="dialogBody">
- <ol id="guide"><li>{word:step1}</li><li>{word:modeHelp}</li><li>{word:step2}</li><li>{word:step3}</li><li>{word:step4}</li></ol>
+ <div id="comparison"><p>{word:choice}</p><div id="options"></div><p class="warn">{icon:warn}{word:compareHint}</p></div>
+ <ol id="guide"><li>{word:step1}</li><li>{word:modeHelp}</li><li>{word:step2}</li><li>{word:step3}</li><li>{word:step4}</li><li>{word:printNote}</li></ol>
  <div id="downloads"><button id="svg" class="surface">{icon:sticker}{word:svg}<b>SVG</b></button>
  <button id="csv" class="surface">{icon:grid}{word:csv}<b>CSV</b></button><p>{word:exportHint}</p></div>
  <div id="printing"><p>{word:printHint}</p><button id="confirm" class="primary">{icon:print}{word:print}</button></div>

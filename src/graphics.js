@@ -3,64 +3,53 @@ import { scale, display } from './layout.js'
 /** @typedef {import('./layout.js').Result} Result */
 const mm = scale.mm
 export const exportLimit = 10000
-// Reuse a single vector motif even on dense sheets.
-const flower = Array.from(
-  { length: 12 },
-  (_, i) => '<ellipse cx="50" cy="32" rx="9" ry="17" transform="rotate(' + 30 * i + ' 50 50)"/>',
+// The registration star doubles as an orientation cue in the color preview.
+// This sample art never enters cutFile or the print document.
+const spokes = Array.from(
+  { length: 8 },
+  (_, i) => '<path d="M41 11h18v42H41z" transform="rotate(' + i * 45 + ' 50 50)"/>',
 ).join('')
 const motif =
-  '<g transform="rotate(-14 50 50)" fill="white">' +
-  flower +
-  '<circle cx="50" cy="50" r="21"/><g fill="#6543de"><ellipse cx="44" cy="45" rx="2.7" ry="4.8"/><ellipse cx="56" cy="45" rx="2.7" ry="4.8"/></g><path d="M39 54 Q49 69 61 54" fill="none" stroke="#6543de" stroke-width="3.4" stroke-linecap="round"/></g>'
+  '<g fill="#fff6db">' +
+  spokes +
+  '</g><g fill="#19362c"><ellipse cx="45" cy="46" rx="2.2" ry="4"/><ellipse cx="55" cy="46" rx="2.2" ry="4"/></g><path d="M41 54q9 11 18 0" fill="none" stroke="#19362c" stroke-width="3" stroke-linecap="round"/>'
 /** @param {number} w @param {number} h @param {boolean} art @param {boolean} rotated */
 function makeTile(w, h, art, rotated) {
   const side = Math.min(w, h)
-  const tile =
-    '<rect width="' +
-    w +
-    '" height="' +
-    h +
-    '" fill="' +
-    (art ? '#7653ef' : '#e8e2ff') +
-    '"/>' +
+  const color = rotated ? '#147260' : '#f75c27'
+  const angle = rotated ? 78 : -12
+  const base = '<rect width="' + w + '" height="' + h + '" fill="' + (art ? color : '#f9fbf8') + '"/>'
+  const proof =
     '<rect x="' +
-    side * 0.02 +
+    side * 0.01 +
     '" y="' +
-    side * 0.02 +
+    side * 0.01 +
     '" width="' +
-    (w - side * 0.04) +
+    (w - side * 0.02) +
     '" height="' +
-    (h - side * 0.04) +
+    (h - side * 0.02) +
     '" fill="none" stroke="' +
-    (art ? '#4c2bba' : '#6741d9') +
+    (rotated ? '#095046' : '#a53612') +
     '" stroke-width="' +
-    side * 0.026 +
+    side * 0.017 +
     '" stroke-dasharray="' +
-    side * 0.06 +
+    side * 0.075 +
     ' ' +
-    side * 0.04 +
-    '"/>' +
-    (art
-      ? '<g transform="translate(' +
-        (w - side) / 2 +
-        ' ' +
-        (h - side) / 2 +
-        ') scale(' +
-        side / 100 +
-        ')">' +
-        motif +
-        '</g>'
-      : '')
-
-  return rotated
-    ? tile
-        .replace('rotate(-14 50 50)', 'rotate(76 50 50)')
-        .replace('#7653ef', '#147d79')
-        .replace('#4c2bba', '#085755')
-        .replace('#e8e2ff', '#c7f3ed')
-        .replace('#6741d9', '#147d79')
-        .replaceAll('#6543de', '#147d79')
-    : tile
+    side * 0.035 +
+    '"/>'
+  const graphic =
+    '<g transform="translate(' +
+    (w - side) / 2 +
+    ' ' +
+    (h - side) / 2 +
+    ') scale(' +
+    side / 100 +
+    ') rotate(' +
+    angle +
+    ' 50 50)">' +
+    motif +
+    '</g>'
+  return base + (art ? graphic : proof)
 }
 /** @param {Result} r */
 export const denseSheet = (r) => r.blocks.some((b) => Math.max(b.cols, b.rows) > 260)
@@ -99,7 +88,7 @@ export function preview({ pw, ph, sw }, r, art) {
           '" ' +
           region +
           ' fill="' +
-          (turned ? '#80ccc5' : '#c5b7ff') +
+          (turned ? '#80ccc5' : '#f9af83') +
           '"/>'
         )
       const tile = makeTile(w, h, art, turned)

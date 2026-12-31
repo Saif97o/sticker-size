@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="376" height="62" viewBox="0 0 376 62">
-<rect x="1" y="1" width="374" height="60" rx="16" fill="#653beb" stroke="#886aef"/>
-<g font-family="Arial, sans-serif" font-weight="bold" fill="#fff" font-size="17" text-anchor="middle">
+<rect x="1" y="1" width="374" height="60" rx="8" fill="#ff713d" stroke="#dc5625"/>
+<g font-family="Arial, sans-serif" font-weight="bold" fill="#231c13" font-size="17" text-anchor="middle">
 <text x="97" y="37">Open calculator</text><text x="263" y="37" direction="rtl" lang="ar">افتح الحاسبة</text>
-</g><path d="M186 17v28" stroke="#a991ff"/><path d="M329 39l16-16m-13 0h13v13" stroke="white" stroke-linejoin="round" stroke-width="2.5" fill="none"/>
+</g><path d="M186 17v28" stroke="#c7491c"/><path d="M329 39l16-16m-13 0h13v13" stroke="#231c13" stroke-linejoin="round" stroke-width="2.5" fill="none"/>
 </svg>

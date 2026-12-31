@@ -6,33 +6,36 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; style-src 'self' 'unsafe-inline'; connect-src 'self'">
 <title>حاسبة توزيع الملصقات | Sticker Size</title>
 <meta name="description" content="احسب عدد الملصقات والهوامش والأوراق المطلوبة، وصدّر مخطط القص بالمقاس الفعلي.">
+<link rel="canonical" href="https://saif97o.github.io/sticker-size/">
+<meta name="theme-color" content="#f6f5ee">
+<meta property="og:image:alt" content="Sticker Size — حاسبة توزيع الملصقات">
+<meta property="og:site_name" content="Sticker Size">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="author" content="Saif S. Seead">
 <meta property="og:title" content="Sticker Size · حاسبة توزيع الملصقات">
 <meta property="og:description" content="Plan sticker sheets, calculate paper quantities and export cut outlines.">
 <meta property="og:type" content="website">
-<meta property="og:image" content="https://saif97o.github.io/sticker-size/media/workspace.png">
+<meta property="og:image" content="https://saif97o.github.io/sticker-size/media/cover.png">
 <meta property="og:url" content="https://saif97o.github.io/sticker-size/">
-<link rel="icon" href="./media/mark.svg" type="image/svg+xml">
+<link rel="icon" href="./media/mark.svg?v=2.2.0" type="image/svg+xml">
 <link rel="preload" as="font" href="./media/manrope.woff2" type="font/woff2" crossorigin>
-<link rel="preload" as="font" href="./media/vazirmatn.woff2" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="./media/style.css?v=2.1.0">
-<script defer src="./media/app.js?v=2.1.0"></script>
+<link rel="preload" as="font" href="./media/plex-600.woff2" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="./media/style.css?v=2.2.0">
+<script defer src="./media/app.js?v=2.2.0"></script>
 </head>
 <body>
+<a class="skip" href="#settings"><span data-word="jump">انتقل إلى المقاسات</span></a>
 <header><div class="wrap nav">
- <div class="brand" dir="ltr"><img src="media/mark.svg" width="40" height="40" alt="">Sticker<span>Size</span></div>
- <nav><button id="help" data-name="help"><svg class="icon help" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M9 9a3 3 0 1 1 5 2l-2 2v1m0 3h.01"/></svg><span data-word="help">طريقة الاستخدام</span></button><i></i>
+ <div class="identity">
+ <div class="brand" dir="ltr"><img src="media/mark.svg?v=2.2.0" width="40" height="40" alt="">StickerSize</div><h1><span data-word="title">حاسبة توزيع الملصقات</span></h1></div>
+ <nav><button id="help" data-name="help"><svg class="icon help" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M9 9a3 3 0 1 1 5 2l-2 2v1m0 3h.01"/></svg><span data-word="help">دليل الاستخدام</span></button><i></i>
  <button id="language"><svg class="icon globe" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M2 12h20M12 2a16 16 0 0 1 0 20 16 16 0 0 1 0-20"/></svg><span lang="en">English</span></button>
  <button id="theme" class="tool" data-name="dark"><svg class="icon moon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 14A9.5 9.5 0 0 1 10 3a9.5 9.5 0 1 0 11 11Z"/></svg><svg class="icon sun" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></button></nav>
 </div></header>
 <main class="wrap">
- <div class="intro">
- <div><h1><span data-word="title">حاسبة توزيع الملصقات</span></h1><p><span data-word="subtitle">اضبط المقاسات وشاهد توزيع الملصقات على الورقة مباشرةً.</span></p></div>
- <div class="actions"><button id="print" class="surface"><svg class="icon print" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8V3h12v5M6 17H3V8h18v9h-3M6 14h12v7H6zM17 11h1"/></svg><span data-word="print">طباعة</span></button><button id="export" class="ink"><svg class="icon export" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg><span data-word="export">تصدير</span><svg class="icon down" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button></div>
- </div>
  <div class="workspace">
- <form class="panel" id="settings" novalidate>
- <div class="bar"><h2><svg class="icon settings" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h5m4 0h9M3 12h10m4 0h4M3 18h3m4 0h11M8 6a2 2 0 1 0 4 0 2 2 0 1 0-4 0m5 6a2 2 0 1 0 4 0 2 2 0 1 0-4 0m-7 6a2 2 0 1 0 4 0 2 2 0 1 0-4 0"/></svg><span data-word="settings">إعدادات التوزيع</span></h2><button type="button" id="reset"><svg class="icon reset" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4v6h6M3 10a9 9 0 1 1 2 8"/></svg><span data-word="reset">إعادة ضبط</span></button></div>
+ <form class="panel" id="settings" tabindex="-1" novalidate>
+ <div class="bar"><h2><svg class="icon settings" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h5m4 0h9M3 12h10m4 0h4M3 18h3m4 0h11M8 6a2 2 0 1 0 4 0 2 2 0 1 0-4 0m5 6a2 2 0 1 0 4 0 2 2 0 1 0-4 0m-7 6a2 2 0 1 0 4 0 2 2 0 1 0-4 0"/></svg><span data-word="settings">إعدادات الورقة</span></h2><button type="button" id="reset"><svg class="icon reset" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4v6h6M3 10a9 9 0 1 1 2 8"/></svg><span data-word="reset">إعادة ضبط</span></button></div>
  <div class="inputs">
  <div class="section">
  <div class="line"><h3><svg class="icon sheet" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 2h10l4 4v16H5zM14 2v6h5"/></svg><span data-word="paper">مقاس الورقة</span></h3>
@@ -50,6 +53,7 @@
  <div class="pair"><label for="sw"><span data-word="width">العرض</span><span class="control"><input id="sw" data-label="sw" aria-label="عرض الملصق" dir="ltr" inputmode="decimal" autocomplete="off" maxlength="20" /><bdi class="unit">mm</bdi></span></label><button type="button" id="swapSticker" class="tool " data-name="swapSticker" aria-label="تدوير الملصق 90 درجة"><svg class="icon swap" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h17l-4-4m5 12H4l4 4"/></svg></button><label for="sh"><span data-word="height">الارتفاع</span><span class="control"><input id="sh" data-label="sh" aria-label="ارتفاع الملصق" dir="ltr" inputmode="decimal" autocomplete="off" maxlength="20" /><bdi class="unit">mm</bdi></span></label></div>
  <div class="last"><label for="gap"><span data-word="gap">المسافة بين الملصقات</span><span class="control"><input id="gap" data-label="gap" aria-label="المسافة بين الملصقات" dir="ltr" inputmode="decimal" autocomplete="off" maxlength="20" /><bdi class="unit">mm</bdi></span></label><label for="wanted"><span data-word="wanted">الكمية المطلوبة</span> <small><span data-word="optional">اختياري</span></small><span class="control"><input id="wanted" data-label="wanted" aria-label="الكمية المطلوبة" dir="ltr" inputmode="numeric" autocomplete="off" maxlength="20" /></span></label></div>
  </div>
+ <h3 class="modeHeader"><svg class="icon grid" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg><span data-word="mode">طريقة التوزيع</span></h3>
  <div class="modePicker" role="group" data-label="mode">
  <button id="manual" type="button" data-mode="manual"><span data-word="manual">يدوي</span></button>
  <button id="auto" type="button" data-mode="auto"><span data-word="auto">تلقائي</span></button>
@@ -57,37 +61,62 @@
  </div>
  <p id="modeHint"></p>
  <p id="error"  role="alert" hidden></p>
- <button class="primary" type="submit" id="calculate"><svg class="icon grid" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg><span data-word="calc">احسب التوزيع</span></button>
+ <button class="primary" type="submit" id="calculate" aria-describedby="modeHint" aria-haspopup="dialog"><svg class="icon compare" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4z M12 2v20 M7 8v8 M15 8h2 M15 12h2 M15 16h2"/></svg><span data-word="calc">احسب وقارن</span></button>
  </div>
  </form>
  <section class="panel preview" id="preview">
- <div class="bar"><h2><svg class="icon show" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12q10-16 20 0-10 16-20 0M15 12a3 3 0 1 1-6 0 3 3 0 1 1 6 0"/></svg><span data-word="preview">معاينة الورقة</span><span id="live"><span data-word="live">مباشر</span></span></h2>
- <div class="tools"><button type="button" id="art" class="tool " data-name="art" aria-label="عرض الرسمة التوضيحية"><svg class="icon art" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h18v16H3zM3 17l5-5 4 4 4-5 5 5M10 8a1 1 0 1 1-2 0 1 1 0 1 1 2 0"/></svg></button><i></i><button type="button" id="expand" class="tool " data-name="expand" aria-label="توسيع المعاينة"><svg class="icon expand" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></button></div></div>
+
+ <div class="bar matHead">
+  <h2><svg class="icon corners" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5M8 8h8v8H8Z"/></svg><span data-word="preview">معاينة الورقة</span><span id="live"><span data-word="live">مباشر</span></span></h2>
+  <div class="tools"><button type="button" id="art" class="tool " data-name="art" aria-label="عرض الرسمة التوضيحية"><svg class="icon art" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h18v16H3zM3 17l5-5 4 4 4-5 5 5M10 8a1 1 0 1 1-2 0 1 1 0 1 1 2 0"/></svg></button><button type="button" id="mat" class="tool " data-name="mat" aria-label="إظهار شبكة القياس"><svg class="icon grid" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg></button><i></i><button type="button" id="expand" class="tool " data-name="expand" aria-label="توسيع المعاينة"><svg class="icon expand" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></button></div>
+ </div>
  <div class="stage">
  <div class="viewport" tabindex="0" role="region" data-label="preview">
- <div id="plane"><div id="paper" role="img"><span id="dimW" dir="ltr"></span><span id="dimH" dir="ltr"></span><div id="drawing"></div></div></div>
+ <div id="plane"><div id="paper" role="img">
+ <span id="dimW" dir="ltr"></span><span id="dimH" dir="ltr"></span>
+ <div id="drawing"></div>
+ </div></div>
  </div>
  <div id="notice" hidden></div>
+ </div>
+ <div class="matFoot">
+ <span class="stock"><svg class="icon sheet" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 2h10l4 4v16H5zM14 2v6h5"/></svg><bdi dir="ltr" id="paperTag"></bdi></span>
  <div class="zoom" dir="ltr"><button type="button" id="out" class="tool " data-name="zoomOut" aria-label="تصغير"><svg class="icon minus" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/></svg></button><button id="fit" data-name="fit">100%</button><button type="button" id="in" class="tool " data-name="zoomIn" aria-label="تكبير"><svg class="icon plus" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5v14"/></svg></button></div>
  </div>
- <div class="stats" aria-live="polite" aria-atomic="true"><div class="stat"><div class="stat-icon"><svg class="icon grid" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg></div><div><strong id="total" dir="ltr">–</strong><span data-word="total">ملصق لكل ورقة</span></div></div><div class="stat"><div class="stat-icon"><svg class="icon cols" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h18v16H3zM9 4v16M15 4v16"/></svg></div><div><strong id="cols" dir="ltr">–</strong><span data-word="cols">أعمدة</span></div></div><div class="stat"><div class="stat-icon"><svg class="icon rows" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 3h16v18H4zM4 9h16M4 15h16"/></svg></div><div><strong id="rows" dir="ltr">–</strong><span data-word="rows">صفوف</span></div></div>
- <div class="stat"><div class="donut"></div><div><strong id="usage" dir="ltr">–</strong><span data-word="usage">استغلال الورقة</span></div></div></div>
+ </section>
+ <div id="mobileSummary" hidden><span><bdi id="quickTotal"></bdi> <span data-word="total">ملصق في الورقة</span></span><button id="goResult"><span data-word="resultJump">عرض الملخّص</span><svg class="icon arrow" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></button></div>
+ <section id="summary" class="panel details" tabindex="-1">
+ <div class="bar"><h2><svg class="icon stack" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 10 5-10 5L2 8ZM2 12l10 5 10-5M2 16l10 5 10-5"/></svg><span data-word="results">ملخّص الطباعة</span></h2><button type="button" id="copy" class="tool " data-name="copy" aria-label="نسخ النتائج"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 9h12v12H9zM15 6V3H3v12h3"/></svg></button></div>
+ <div class="ticket">
+ <div class="stats" aria-live="polite" aria-atomic="true">
+ <div class="yield"><div><strong id="total" dir="ltr">–</strong><span data-word="total">ملصق في الورقة</span></div><img src="./media/proof.svg" width="88" height="78" alt=""></div>
+ <div class="axes">
+ <div><svg class="icon cols" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h18v16H3zM9 4v16M15 4v16"/></svg><strong id="cols" dir="ltr">–</strong><span data-word="cols">أعمدة</span></div>
+ <div><svg class="icon rows" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 3h16v18H4zM4 9h16M4 15h16"/></svg><strong id="rows" dir="ltr">–</strong><span data-word="rows">صفوف</span></div>
+ </div>
+ <div class="coverage"><span data-word="usage">استغلال الورقة</span><strong id="usage" dir="ltr">–</strong></div>
+ <div class="meter" aria-hidden="true"></div>
+ </div>
+ <div class="perforation"></div>
+ <div class="detailsGrid breakdown" id="breakdown" hidden><div><span data-word="layout">اتجاه الملصقات</span><bdi id="layout">–</bdi></div><div><span data-word="normal">كما أُدخلت</span><bdi id="normal">–</bdi></div><div><span data-word="turned">مدوّرة 90°</span><bdi id="turned">–</bdi></div></div>
+ <div class="detailsGrid"><div><span data-word="used">المقاس المستخدم</span><bdi id="used">–</bdi></div><div><span data-word="rest">المتبقي عند الحواف</span><bdi id="rest">–</bdi></div><div><span data-word="margin">الهامش لكل جهة</span><bdi id="margin">–</bdi></div></div>
+ <div class="detailsGrid" id="order" aria-live="polite"><div><span data-word="sheets">الأوراق المطلوبة</span><bdi id="sheets">–</bdi></div><div><span data-word="actual">الكمية الفعلية</span><bdi id="actual">–</bdi></div><div><span data-word="extra">الزيادة</span><bdi id="extra">–</bdi></div></div>
+ <div id="qtyHint"><p><span data-word="qtyHint">حدّد الكمية المطلوبة لمعرفة عدد الأوراق والقطع الزائدة.</span></p><button id="enterQty"><span data-word="qtyJump">أدخل الكمية</span><svg class="icon arrow" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></button></div>
+ <div class="actions">
+ <button id="export" class="primary" aria-haspopup="dialog"><svg class="icon export" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg><span data-word="export">تصدير النتائج</span></button>
+ <button id="print" class="surface" aria-haspopup="dialog"><svg class="icon print" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8V3h12v5M6 17H3V8h18v9h-3M6 14h12v7H6zM17 11h1"/></svg><span data-word="print">طباعة</span></button>
+ </div>
+ </div>
  </section>
  </div>
- <section class="panel details">
- <div class="bar"><h2><svg class="icon info" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4zM8 9h8M8 13h6M8 17h4"/></svg><span data-word="more">تفاصيل التوزيع</span></h2><button id="copy"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 9h12v12H9zM15 6V3H3v12h3"/></svg><span data-word="copy">نسخ النتائج</span></button></div>
- <div class="detailsGrid breakdown" id="breakdown" hidden><div><span data-word="layout">اتجاه الملصقات</span><bdi id="layout">–</bdi></div><div><span data-word="normal">كما أُدخلت</span><bdi id="normal">–</bdi></div><div><span data-word="turned">مدوّرة 90°</span><bdi id="turned">–</bdi></div></div>
- <div class="detailsGrid"><div><span data-word="used">المقاس المستخدم</span><bdi id="used">–</bdi></div><div><span data-word="rest">المساحة المتبقية</span><bdi id="rest">–</bdi></div><div><span data-word="margin">الهامش لكل جهة</span><bdi id="margin">–</bdi></div></div>
- <div class="detailsGrid" id="order"><div><span data-word="sheets">الأوراق المطلوبة</span><bdi id="sheets">–</bdi></div><div><span data-word="actual">الكمية الفعلية</span><bdi id="actual">–</bdi></div><div><span data-word="extra">الزيادة</span><bdi id="extra">–</bdi></div></div>
- <p id="qtyHint"><span data-word="qtyHint">أدخل الكمية لحساب عدد الأوراق والزيادة.</span></p>
- </section>
  <p id="storage" hidden><span data-word="storage">تعذّر حفظ الإعدادات على هذا الجهاز.</span></p>
 </main>
-<footer class="wrap"><span dir="ltr">© 2026 Sticker Size · v2.1.0</span><span><span data-word="credits">تصميم وتطوير</span> <bdi>Saif S. Seead</bdi></span></footer>
+<footer class="wrap"><span dir="ltr">© 2026 Sticker Size · v2.2.0</span><span dir="ltr" lang="en">Designed &amp; Developed by <b>Saif S. Seead</b> · GitHub&nbsp;@saifiv</span></footer>
 <dialog aria-labelledby="dialogTitle">
  <div class="bar"><h2 id="dialogTitle"></h2><button type="button" id="close" class="tool " data-name="close" aria-label="إغلاق"><svg class="icon close" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l14 14M5 19 19 5"/></svg></button></div>
  <div class="dialogBody">
- <ol id="guide"><li><span data-word="step1">اختر وحدة القياس ومقاس الورقة المتاح للطباعة، ثم أدخل عرض الملصق وارتفاعه. السهمان يبدّلان الأبعاد.</span></li><li><span data-word="modeHelp">التلقائي يجرّب صفوفًا وأعمدة بالاتجاهين. خيار استغلال 100٪ يلغي الفواصل مؤقتًا. البنفسجي للاتجاه المُدخل والأخضر للقطع المدوّرة. استخدم الفاصل المطلوب إذا كانت آلة القص تحتاج إليه.</span></li><li><span data-word="step2">تُضاف المسافة بين الملصقات فقط. يتوسّط التوزيع الورقة تلقائيًا. الاستغلال هو نسبة مساحة الملصقات وحدها إلى مساحة الورقة.</span></li><li><span data-word="step3">أدخل الكمية لمعرفة عدد الأوراق الكاملة والزيادة. تُعرض الأبعاد بالعرض ثم الارتفاع. تحفظ الإعدادات على هذا الجهاز.</span></li><li><span data-word="step4">استعمل التصدير لحفظ حدود القص أو جدول النتائج. الرسمة في المعاينة توضيحية فقط.</span></li></ol>
+ <div id="comparison"><p><span data-word="choice">اختر طريقة التوزيع لتطبيقها على الورقة.</span></p><div id="options"></div><p class="warn"><svg class="icon warn" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4 2 21h20ZM12 10v4m0 3h.01"/></svg><span data-word="compareHint">وضع 100٪ يلغي فواصل القصّ. اختره فقط إذا كانت طريقة القصّ تسمح بذلك.</span></p></div>
+ <ol id="guide"><li><span data-word="step1">اختر وحدة القياس ومقاس الورقة المتاح للطباعة، ثم أدخل عرض الملصق وارتفاعه. السهمان يبدّلان الأبعاد.</span></li><li><span data-word="modeHelp">التلقائي يجرّب صفوفًا وأعمدة بالاتجاهين. خيار استغلال 100٪ يلغي الفواصل مؤقتًا. البرتقالي للاتجاه المُدخل والأخضر للقطع المدوّرة. استخدم الفاصل المطلوب إذا كانت آلة القص تحتاج إليه.</span></li><li><span data-word="step2">تُضاف المسافة بين الملصقات فقط. يتوسّط التوزيع الورقة تلقائيًا. الاستغلال هو نسبة مساحة الملصقات وحدها إلى مساحة الورقة.</span></li><li><span data-word="step3">أدخل الكمية لمعرفة عدد الأوراق الكاملة والزيادة. تُعرض الأبعاد بالعرض ثم الارتفاع. تحفظ الإعدادات على هذا الجهاز.</span></li><li><span data-word="step4">استعمل التصدير لحفظ حدود القص أو جدول النتائج. الرسمة في المعاينة توضيحية فقط.</span></li><li><span data-word="printNote">للطباعة بالحجم الفعلي، أدخل مساحة الورق القابلة للطباعة.</span></li></ol>
  <div id="downloads"><button id="svg" class="surface"><svg class="icon sticker" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v10l-6 6H4zM14 20v-6h6"/></svg><span data-word="svg">مخطط القص</span><b>SVG</b></button>
  <button id="csv" class="surface"><svg class="icon grid" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg><span data-word="csv">جدول النتائج</span><b>CSV</b></button><p><span data-word="exportHint">يحتوي ملف SVG على حدود القص فقط بالمليمتر، دون الرسمة التوضيحية.</span></p></div>
  <div id="printing"><p><span data-word="printHint">اطبع الحدود بالحجم الفعلي (100%) على نفس مقاس الورقة، دون هوامش أو رؤوس وتذييلات. تحقّق من قياس نسخة تجريبية.</span></p><button id="confirm" class="primary"><svg class="icon print" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8V3h12v5M6 17H3V8h18v9h-3M6 14h12v7H6zM17 11h1"/></svg><span data-word="print">طباعة</span></button></div>
