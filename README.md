@@ -1,26 +1,19 @@
-<div align="center">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="press/night.svg">
+  <img src="press/day.svg" width="100%" alt="StickerSize · تخطيط ورقة الملصقات">
+</picture>
 
-<a href="https://saif97o.github.io/sticker-size/"><img src="./media/cover.png" width="100%" alt="StickerSize · حاسبة توزيع الملصقات"></a>
+<p dir="rtl"><strong>قارن اتجاهات الملصقات واحسب عدد الأوراق اللازمة لطلبك قبل القصّ.</strong></p>
 
-# StickerSize
+Compare layouts, check surplus and export a full-size SVG cutting guide.
 
-**قبل ما تقصّ أول ورقة، شوف كم ملصق يطلع منها.**
+<p align="center">
+  <a href="https://saif97o.github.io/sticker-size/"><img src="press/action.svg" width="360" alt="احسب عدد الملصقات · Plan a sheet"></a>
+</p>
 
-Compare layouts, plan a print run and export cut outlines at actual size.
+<p align="center"><code>JavaScript · SVG</code></p>
 
-<a href="https://saif97o.github.io/sticker-size/"><img src="./media/launch.svg" width="376" alt="افتح الحاسبة · Open calculator"></a>
-
-[![Version 2.2.0](https://img.shields.io/badge/version-2.2.0-153F35)](./package.json)
-[![JavaScript](https://img.shields.io/badge/JavaScript-ES2020-153F35?logo=javascript)](./src/app.js)
-[![Type checking](https://img.shields.io/badge/TypeScript-checkJs-153F35?logo=typescript&logoColor=white)](./tsconfig.json)
-[![Tests](https://img.shields.io/badge/tests-node%3Atest-153F35)](./tests/)
-[![Build](https://img.shields.io/badge/build-esbuild-153F35?logo=esbuild)](./build.mjs)
-
-[العربية](#arabic) · [English](#english) · [Development](#development)
-
-<img src="./media/workspace.png" alt="المقاس والتوزيع وملخص الطباعة لورقة تحمل عشرين ملصقًا">
-
-</div>
+![معاينة توزيع الملصقات](media/workspace.png)
 
 <a id="arabic"></a>
 ## من المقاس إلى مخطط القصّ
@@ -98,7 +91,10 @@ GitHub Pages deployment uses the root of `main` with `.nojekyll`. The launch but
 
 ## Credits
 
-**Designed & Developed by Saif S. Seead**  
-GitHub · @saifiv &nbsp; · &nbsp; © 2026 &nbsp; · &nbsp; [Project repository](https://github.com/Saif97o/sticker-size)
+© 2026 &nbsp; · &nbsp; [Project repository](https://github.com/Saif97o/sticker-size)
 
 [Manrope](./media/manrope-LICENSE.txt) and [IBM Plex Sans Arabic](./media/plex-LICENSE.txt) are bundled under their respective SIL Open Font Licenses. These font licenses cover the fonts only.
+
+---
+
+<p align="center"><sub>Designed &amp; Developed by Saif S. Seead &nbsp; · &nbsp; GitHub: @saifiv</sub></p>
